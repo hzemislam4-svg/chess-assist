@@ -1,0 +1,4 @@
+# Large binaries live in GitHub Releases, not in git history
+downloads/*.ipa
+downloads/*.apk
+downloads/*.zip

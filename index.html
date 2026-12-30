@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessAssist — مساعد الشطرنج الذكي لـ Chess.com على iOS وAndroid</title>
+<meta name="description" content="ChessAssist: Stockfish 18 داخل تطبيق Chess.com على iOS وAndroid — أسهم وتحليل حي، لعب تلقائي بلمسات بشرية، وسبع أدوات ذكية بدون إنترنت. تواصل: hezam MED islem — t.me/islem414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230e3b2a'/%3E%3Ctext x='50' y='74' font-size='64' text-anchor='middle' fill='%233ddc97'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#top" aria-label="ChessAssist">
+      <span class="brand-mark" aria-hidden="true">♞</span>
+      <span class="brand-name"><span>Chess</span><em>Assist</em></span>
+    </a>
+    <nav class="nav-links" aria-label="أقسام الموقع" data-i18n-aria="nav.aria">
+      <a href="#download" data-i18n="nav.download">التحميل</a>
+      <a href="#simulator" data-i18n="nav.sim">المحاكي</a>
+      <a href="#story" data-i18n="nav.story">العرض الحي</a>
+      <a href="#features" data-i18n="nav.features">المزايا</a>
+      <a href="#smart" data-i18n="nav.smart">الأدوات الذكية</a>
+      <a href="#contact" data-i18n="nav.contact">التواصل</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to English">EN</button>
+      <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.cta">تحميل</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="pill reveal"><span class="dot"></span> <span data-i18n="hero.pill">مساعد شطرنج مدمج داخل Chess.com لنظامي iOS وAndroid</span></div>
+      <h1 class="reveal" data-i18n="hero.title">محرك <span class="grad">Stockfish 18</span><br>كامل داخل جيبك.</h1>
+      <p class="lead reveal" data-i18n="hero.lead"><b>ChessAssist</b> مكتبة واحدة تُحمَّل مع تطبيق Chess.com فتقرأ الرقعة، تحلّل كل وضعية محلياً، ترسم أفضل النقلات بأسهم أنيقة، تلعب عنك بلمسات بشرية — وتتذكّر مبارياتك لتعلّمك كيف تتقدّم. بلا جيلبريك، بلا إنترنت، بلا حساب.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary" href="#download"><span data-i18n="hero.cta1">تحميل التطبيق</span> <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#simulator" data-i18n="hero.cta2">جرّب المحاكي</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div><b>Stockfish 18</b><span data-i18n="hero.stat1b">محرك داخل العملية</span></div>
+        <div><b>0</b><span data-i18n="hero.stat2b">طلبات شبكة</span></div>
+        <div><b>7</b><span data-i18n="hero.stat3b">أدوات ذكية</span></div>
+        <div><b>2</b><span data-i18n="hero.stat4b">منصتان: iOS 13+ وAndroid 8+</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="mock-glow" aria-hidden="true"></div>
+      <div class="mock-slab">
+        <div class="mock-board-wrap">
+          <div id="heroBoard" class="board hero-board" dir="ltr"></div>
+          <svg id="heroArrows" class="arrows hero-arrows" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div class="mock-chip">
+          <span class="chip-emerald"></span>
+          <div><b>+0.42</b><small data-i18n="mock.live">تقييم حي</small></div>
+        </div>
+        <div class="mock-coord">⌖ e2→e4</div>
+        <div class="mock-panel">
+          <div class="mp-head"><span class="mp-title">ChessAssist</span><span class="mp-ver">v2</span></div>
+          <div class="mp-row"><span data-i18n="mock.row1">أسهم أفضل النقلات</span><i class="sw on"></i></div>
+          <div class="mp-row"><span data-i18n="mock.row2">شريط التقييم</span><i class="sw on"></i></div>
+          <div class="mp-row"><span data-i18n="mock.row3">لعب تلقائي</span><i class="sw"></i></div>
+          <div class="mp-row"><span data-i18n="mock.row4">كشف القطع المعلّقة</span><i class="sw on"></i></div>
+          <div class="mp-note" data-i18n="mock.note">الخطة: الإيطالية — 3 نقلات متبقية</div>
+        </div>
+      </div>
+      <div class="float-piece fp-1" aria-hidden="true">♛</div>
+      <div class="float-piece fp-2" aria-hidden="true">♟</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DOWNLOAD -->
+<section class="section download" id="download">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="dl.eyebrow">التحميل</div>
+      <h2 data-i18n="dl.title">أحدث الملفات <span class="grad">جاهزة للتنزيل</span></h2>
+      <p class="sub" data-i18n="dl.sub">كل الملفات مبنية من الإصدار الأخير (28 ديسمبر 2026) ومقابلة للتحقق عبر بصمات SHA-256 المرفقة.</p>
+    </div>
+
+    <div class="dl-platforms reveal">
+      <div class="plat active">
+        <span class="plat-badge" dir="ltr">iOS</span>
+        <div class="plat-text">
+          <b data-i18n="dl.iosTitle">iOS — متاح الآن</b>
+          <small data-i18n="dl.iosSub">Chess.com 4.9.42 (24076) · arm64 · iOS 13.0+</small>
+        </div>
+        <span class="plat-state ok" data-i18n="dl.avail">متاح</span>
+      </div>
+      <div class="plat active">
+        <span class="plat-badge" dir="ltr">Android</span>
+        <div class="plat-text">
+          <b data-i18n="dl.androidTitle">Android — متاح الآن</b>
+          <small data-i18n="dl.androidSub">Chess.com 4.9.24 · armeabi-v7a · Android 8.0+</small>
+        </div>
+        <span class="plat-state ok" data-i18n="dl.avail">متاح</span>
+      </div>
+    </div>
+
+    <div class="dl-grid stagger">
+      <article class="dl-card primary reveal">
+        <div class="dl-head">
+          <span class="dl-kind" data-i18n="dl.kindIpa">IPA محقون</span>
+          <span class="dl-ico" aria-hidden="true">⬇</span>
+        </div>
+        <div class="dl-name" dir="ltr">Chess.com_4.9.42_ChessAssist-injected.ipa</div>
+        <p class="dl-desc" data-i18n="dl.ipaDesc">نسخة Chess.com 4.9.42 محقونة بمكتبة ChessAssist — جاهزة للتوقيع بشهادتك عبر ESign أو Sideloadly أو Feather.</p>
+        <div class="dl-meta">
+          <span class="dl-chip" data-i18n="dl.sizeIpa">≈ 320 ميجابايت · 335,083,503 بايت</span>
+          <span class="dl-chip" dir="ltr">iOS 13+ · arm64</span>
+        </div>
+        <code class="dl-hash" dir="ltr">2FD28C34BDF73DB36C7F3456BFEE538BB2BBD13F96A6C8C611CC1EE243FA8136</code>
+        <a class="btn btn-primary" href="https://github.com/hzemislam4-svg/chess-assist/releases/download/v1.0/Chess.com_4.9.42_ChessAssist-injected.ipa" download data-i18n="dl.btnIpa">تنزيل IPA</a>
+      </article>
+
+      <article class="dl-card primary reveal">
+        <div class="dl-head">
+          <span class="dl-kind" data-i18n="dl.kindApk">APK محقون</span>
+          <span class="dl-ico" aria-hidden="true">⬇</span>
+        </div>
+        <div class="dl-name" dir="ltr">ChessCom_4.9.24_ChessAssist-injected.apk</div>
+        <p class="dl-desc" data-i18n="dl.apkDesc">نسخة Chess.com 4.9.24 محقونة بالكامل: Stockfish 18 داخل العملية (<span class="ltr">libcaengine.so</span>)، أسهم لأفضل النقلات، شريط تقييم، لعب تلقائي ولوحة تحكم عربية. أزل نسخة المتجر قبل التثبيت لأن التوقيع مختلف.</p>
+        <div class="dl-meta">
+          <span class="dl-chip" data-i18n="dl.sizeApk">≈ 170 ميجابايت · 178,338,719 بايت</span>
+          <span class="dl-chip" dir="ltr">Android 8+ · armeabi-v7a</span>
+          <span class="dl-chip" dir="ltr">Chess.com 4.9.24</span>
+        </div>
+        <code class="dl-hash" dir="ltr">470B3B1B3BB1F792BFAC81ECDE1B5D5750113B9012C4A5B35CA05F81D9949C39</code>
+        <a class="btn btn-primary" href="https://github.com/hzemislam4-svg/chess-assist/releases/download/v1.0/ChessCom_4.9.24_ChessAssist-injected.apk" download data-i18n="dl.btnApk">تنزيل APK</a>
+      </article>
+
+      <article class="dl-card reveal">
+        <div class="dl-head">
+          <span class="dl-kind" data-i18n="dl.kindZip">حزمة المكتبة</span>
+          <span class="dl-ico" aria-hidden="true">⬇</span>
+        </div>
+        <div class="dl-name" dir="ltr">ChessAssist.zip</div>
+        <p class="dl-desc" data-i18n="dl.zipDesc">أرشيف المكتبة الكامل: dylib الموقّع ذاتياً، README، ملفات التوثيق والرخص.</p>
+        <div class="dl-meta">
+          <span class="dl-chip" data-i18n="dl.sizeZip">≈ 74 ميجابايت · 77,380,460 بايت</span>
+        </div>
+        <code class="dl-hash" dir="ltr">01D6E0939B29C3F32B36DBB68490F46266D3EC072A9AD6481C78EC10EA436925</code>
+        <a class="btn btn-soft" href="https://github.com/hzemislam4-svg/chess-assist/releases/download/v1.0/ChessAssist.zip" download data-i18n="dl.btnZip">تنزيل ZIP</a>
+      </article>
+
+      <article class="dl-card reveal">
+        <div class="dl-head">
+          <span class="dl-kind" data-i18n="dl.kindSums">بصمات التحقق</span>
+          <span class="dl-ico" aria-hidden="true">⬇</span>
+        </div>
+        <div class="dl-name" dir="ltr">SHA256SUMS.txt</div>
+        <p class="dl-desc" data-i18n="dl.sumsDesc">ملف نصي يجمع بصمات SHA-256 لكل الملفات — استخدمه للتأكد من سلامة التنزيل.</p>
+        <div class="dl-meta">
+          <span class="dl-chip" data-i18n="dl.sizeSums">297 بايت</span>
+        </div>
+        <code class="dl-hash" dir="ltr">1B8E34B4A8AEB917F397A4D671DE592B9BAB752C98C7DC0225984B56728B49DB</code>
+        <a class="btn btn-soft" href="downloads/SHA256SUMS.txt" download data-i18n="dl.btnSums">تنزيل SHA256SUMS</a>
+      </article>
+    </div>
+
+    <p class="dl-note reveal" data-i18n="dl.note">الحقن تم داخل الحزم: لا تضف المكتبة يدوياً في أداة التوقيع — على Android أزل تطبيق Chess.com الأصلي أولاً ثم اسمح بالتثبيت من مصدر غير معروف. الملفات تعمل محلياً بالكامل ولا تحتاج شبكة.</p>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-card reveal">
+      <div class="about-mark" aria-hidden="true">♞</div>
+      <div class="about-body">
+        <p class="about-text" data-i18n="about.text"><b>ChessAssist</b> يأتي بنسختين: مكتبة واحدة (<span class="ltr">dylib</span>) تُحمَّل مع تطبيق Chess.com على iPhone وiPad بلا جيلبريك، وحزمة Android محقونة (<span class="ltr">classes10.dex</span> + <span class="ltr">libcaengine.so</span>) تُثبَّت مباشرة. في الحالتين تعمل نسخة كاملة من <span class="hl">Stockfish 18</span> داخل العملية نفسها: تحليل فوري، أسهم دقيقة على الرقعة، لعب تلقائي بلمسات بشرية، وسبع أدوات ذكية في نسخة iOS — كل ذلك محلياً وبلا إنترنت.</p>
+        <div class="about-pills">
+          <span data-i18n="about.p1">dylib واحد</span>
+          <span data-i18n="about.p2">بلا جيلبريك</span>
+          <span data-i18n="about.p3">بلا شبكة</span>
+          <span data-i18n="about.p4">بلا حساب</span>
+          <span data-i18n="about.p5">iOS 13+ · Android 8+</span>
+          <span data-i18n="about.p6">Stockfish 18 · GPLv3</span>
+          <span data-i18n="about.p7">APK محقون</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SIMULATOR -->
+<section class="section simulator" id="simulator">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="sim.eyebrow">المحاكي</div>
+      <h2 data-i18n="sim.title">جرّب الرقعة <span class="grad">كما يراها ChessAssist</span></h2>
+      <p class="sub" data-i18n="sim.sub">رقعة حيّة بقوانين كاملة: العب بنقرة، شاهد أفضل نقلة وسهمها، راقب شريط التقييم وسجل النقلات — والمحرك يردّ عن الأسود إن أردت.</p>
+    </div>
+
+    <div class="sim-grid">
+      <div class="sim-board-col reveal">
+        <div class="board-row">
+          <div class="eval-bar" aria-hidden="true"><div class="eval-white" id="evalWhite"></div></div>
+          <div class="board-frame">
+            <div class="board-stage">
+              <div class="board" id="board"></div>
+              <svg class="arrows" id="arrows" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="promo" id="promo" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="board-meta">
+          <span class="coord-chip" id="coordChip">⌖ —</span>
+          <div class="fen-box">
+            <code id="fenText">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</code>
+            <button type="button" class="mini-btn" id="btnCopy" data-i18n="sim.copy">نسخ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-panel reveal">
+        <div class="card status-card">
+          <div class="status-top">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text" id="statusText">دورك — الأبيض</span>
+          </div>
+          <div class="eval-row">
+            <span class="eval-label" data-i18n="sim.eval.label">التقييم</span>
+            <span class="eval-text" id="evalText">—</span>
+          </div>
+          <div class="best-row">
+            <span class="best-label" data-i18n="sim.best.label">أفضل نقلة</span>
+            <span class="best-move" id="bestText">—</span>
+          </div>
+          <div class="best-meta" id="bestMeta"></div>
+        </div>
+
+        <div class="card history-card">
+          <div class="card-title" data-i18n="sim.history.title">سجل النقلات</div>
+          <div class="move-list" id="moveList"></div>
+        </div>
+
+        <div class="card controls-card">
+          <div class="card-title" data-i18n="sim.controls.title">التحكم</div>
+          <label class="toggle-row"><span data-i18n="sim.hints">الأسهم والتحذيرات</span><span class="switch"><input type="checkbox" id="hintsToggle" checked><i></i></span></label>
+          <label class="toggle-row"><span data-i18n="sim.engine">المحرك يردّ عن الأسود</span><span class="switch"><input type="checkbox" id="engineToggle" checked><i></i></span></label>
+          <label class="toggle-row"><span data-i18n="sim.deep">تحليل أعمق (عمق 3)</span><span class="switch"><input type="checkbox" id="deepToggle"><i></i></span></label>
+          <div class="select-row">
+            <label for="presetSelect" data-i18n="sim.preset">وضعية جاهزة</label>
+            <select id="presetSelect">
+              <option value="start" data-i18n="sim.preset.start">البداية</option>
+              <option value="italian" data-i18n="sim.preset.italian">الإيطالية — وسط لعب</option>
+              <option value="scholar" data-i18n="sim.preset.scholar">مصيدة الراعي — مات في نقلة</option>
+              <option value="endgame" data-i18n="sim.preset.endgame">وزير وملك ضد ملك</option>
+            </select>
+          </div>
+          <div class="btn-grid">
+            <button type="button" class="btn btn-soft" id="btnUndo" data-i18n="sim.btn.undo">رجوع</button>
+            <button type="button" class="btn btn-soft" id="btnFlip" data-i18n="sim.btn.flip">قلب</button>
+            <button type="button" class="btn btn-soft" id="btnNew" data-i18n="sim.btn.new">جديدة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sim-note reveal" data-i18n="sim.note">المحرك هنا تعليمي مبسّط بعمق 2–3 للعرض داخل المتصفح — نسخة الجهاز تشغّل Stockfish 18 الحقيقي بالكامل.</p>
+  </div>
+</section>
+
+<!-- ============================================================ STORY (scroll-driven live game) -->
+<section class="section story" id="story">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="story.eyebrow">العرض الحي</div>
+      <h2 data-i18n="story.title">مرّر الصفحة… <span class="grad">والمحرك يلعب أمامك</span></h2>
+      <p class="sub" data-i18n="story.sub">لوحة صغيرة تلاحقك أثناء التمرير وتلعب مباراة كاملة نقلة بنقلة: نقلات المحرك، تقييم يتغيّر، كش، ثم كش مات — خطّ قانوني موثّق بالكامل.</p>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-board-col">
+        <div class="story-card">
+          <div class="story-head">
+            <span class="story-engine"><i class="story-dot" aria-hidden="true"></i> ChessAssist Engine</span>
+            <span class="story-phase" id="storyPhase">—</span>
+          </div>
+          <div class="story-board-wrap" id="storyBoardWrap">
+            <div class="board story-board" id="storyBoard" dir="ltr"></div>
+            <svg class="arrows story-arrows" id="storyArrows" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="story-mate" id="storyMate" aria-hidden="true"><span data-i18n="story.mateBadge">كش مات</span></div>
+          </div>
+          <div class="story-score">
+            <span class="story-score-label" data-i18n="story.scoreLabel">التقييم</span>
+            <div class="story-evalbar" aria-hidden="true"><i id="storyEvalFill"></i></div>
+            <span class="story-score-num" id="storyScore">0.00</span>
+          </div>
+          <div class="story-foot">
+            <span class="story-coord" id="storyMove">⌖ e2→e4</span>
+            <span class="story-best-wrap"><small data-i18n="story.moveLabel">نقلة المحرك</small><b id="storyBest">e4</b></span>
+            <span class="story-ply" id="storyPly">0 / 13</span>
+          </div>
+        </div>
+      </div>
+      <div class="story-steps" id="storySteps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FEATURES -->
+<section class="section features" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="feat.eyebrow">المزايا</div>
+      <h2 data-i18n="feat.title">اثنتا عشرة ميزة <span class="grad">تعمل كلها محلياً</span></h2>
+      <p class="sub" data-i18n="feat.sub">من قراءة الرقعة إلى الإخفاء الفوري — كل شيء مدمج في مكتبة واحدة خفيفة على الجهاز، ثقيلة على المنافس.</p>
+    </div>
+
+    <div class="features-grid stagger">
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">👁</span><span class="f-tag" data-i18n="feat.1.tag">قراءة</span></div>
+        <h3 data-i18n="feat.1.t">قراءة الرقعة</h3>
+        <p data-i18n="feat.1.d">تقرأ المكتبة وضعية الرقعة مباشرة من Chess.com — الأونلاين، البوت، والمسائل — وتستخرج النقلات والدور ولونك دون أي إعداد يدوي.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">⚡</span><span class="f-tag" data-i18n="feat.2.tag">محلي</span></div>
+        <h3 data-i18n="feat.2.t">Stockfish 18 داخل الجهاز</h3>
+        <p data-i18n="feat.2.d">نسخة كاملة من المحرك مع شبكات NNUE مدمجة داخل المكتبة؛ التحليل يجري على هاتفك خلال ملّي ثوانٍ دون اتصال بالإنترنت.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">🎯</span><span class="f-tag" data-i18n="feat.3.tag">أسهم</span></div>
+        <h3 data-i18n="feat.3.t">أسهم أفضل النقلات</h3>
+        <p data-i18n="feat.3.d">حتى أربعة أسهم مرسومة على قماش مستقل فوق الرقعة، مع تسميات التقييم أو الكش مات — وتبقى صحيحة مهما كان اتجاه الرقعة.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">📊</span><span class="f-tag" data-i18n="feat.4.tag">تقييم</span></div>
+        <h3 data-i18n="feat.4.t">شريط تقييم حي</h3>
+        <p data-i18n="feat.4.d">شريط أبيض/أسود على حافة الرقعة يلخّص الفرصة لحظة بلحظة، مع تقييم يُعرض دائماً من وجهة نظر لونك.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">🛡</span><span class="f-tag" data-i18n="feat.5.tag">تكتيك</span></div>
+        <h3 data-i18n="feat.5.t">كشف التهديدات</h3>
+        <p data-i18n="feat.5.d">دوائر برتقالية للقطع القابلة للأسر، وحمراء لقطعك المهدّدة، وتحديد مربع الكش فوراً على الرقعة.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">🔔</span><span class="f-tag" data-i18n="feat.6.tag">تنبيه</span></div>
+        <h3 data-i18n="feat.6.t">تنبيهات الأخطاء</h3>
+        <p data-i18n="feat.6.d">ينبّهك عند هبوط تقييمك بنحو 0.9 بيدق، أو عند خطأ من الخصم، أو عند اقتراب كش مات — لك أو عليك.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">🤖</span><span class="f-tag" data-i18n="feat.7.tag">تلقائي</span></div>
+        <h3 data-i18n="feat.7.t">لعب تلقائي بلمسات بشرية</h3>
+        <p data-i18n="feat.7.d">ينفّذ النقلات بلمسات اصطناعية واقعية داخل التطبيق، مع نافذة ترقية البيادق ومنطق أولوية: الخطة ← كتاب الافتتاح ← المحرك.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">🎚</span><span class="f-tag" data-i18n="feat.8.tag">بشري</span></div>
+        <h3 data-i18n="feat.8.t">محرك بشري محاكي</h3>
+        <p data-i18n="feat.8.d">نفس Stockfish 18 لكنه يختار بين الأسطر بضجيج غاوسي يتسع كلما انخفض الإيلو — فيلعب أحياناً النقلة الثانية أو الثالثة بدل الأفضل دائماً.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">⏱</span><span class="f-tag" data-i18n="feat.9.tag">توقيت</span></div>
+        <h3 data-i18n="feat.9.t">توقيت طبيعي عشوائي</h3>
+        <p data-i18n="feat.9.d">تأخير مختلف لكل نقلة حسب صعوبتها: الافتتاح أسرع، النقلات التكتيكية والمتعادلة أبطأ، مع احتمال 8% لتردّد قصير — لا إيقاع آلي ثابت.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">📖</span><span class="f-tag" data-i18n="feat.10.tag">افتتاحيات</span></div>
+        <h3 data-i18n="feat.10.t">كتاب افتتاح و21 خطة</h3>
+        <p data-i18n="feat.10.d">21 خطة افتتاحية ومصيدة مشهورة مع كتاب افتتاح تلقائي حتى أول 16 نصف نقلة، وتحوّل سلس إلى المحرك إن خرج الخصم عن الخطة.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">⌖</span><span class="f-tag" data-i18n="feat.11.tag">إحداثيات</span></div>
+        <h3 data-i18n="feat.11.t">مربع الإحداثيات العائم</h3>
+        <p data-i18n="feat.11.d">مربع رمادي صغير قابل للسحب والطي يعرض النقلة بالإحداثيات فقط، مثل e2→e4، ويُحدَّث مع كل تحليل.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="f-top"><span class="f-icon" aria-hidden="true">🤫</span><span class="f-tag" data-i18n="feat.12.tag">خصوصية</span></div>
+        <h3 data-i18n="feat.12.t">إخفاء فوري وGhost</h3>
+        <p data-i18n="feat.12.d">زر إخفاء فوري 🤫، ووضع Ghost يُخفي النوافذ والأسهم عند كشف تسجيل الشاشة ثم يعيدها تلقائياً عند التوقّف.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SMART TOOLS -->
+<section class="section smart" id="smart">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="smart.eyebrow">أدوات ذكية</div>
+      <h2 data-i18n="smart.title">سبع أدوات تتذكّر وتُدرّب — <span class="grad">بلا إنترنت ولا حساب</span></h2>
+      <p class="sub" data-i18n="smart.sub">كل شيء يُحفظ محلياً في <span class="ltr">Documents/ChessAssist/smart.json</span>، وتُكتب الملفات المصدَّرة في <span class="ltr">Documents/ChessAssist/exports/</span>.</p>
+    </div>
+
+    <div class="smart-grid stagger">
+      <article class="smart-card featured reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.1.tag">ذاكرة</span>
+        <div class="sc-icon" aria-hidden="true">🧠</div>
+        <h3 data-i18n="smart.1.t">ذاكرة المباريات</h3>
+        <p data-i18n="smart.1.d">تلتقط كل مباراة تلعبها تلقائياً بمقارنة فرق FEN قبل كل نقلة وبعدها، ثم تحسب النتيجة والدقة والتقييمات وتعرض ملخصاً إجمالياً واتجاهاً لتطوّر مستواك بمقارنة آخر 5 مباريات بما قبلها.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.1.c1">تتبّع تلقائي</span>
+          <span data-i18n="smart.1.c2">دقة النقلات</span>
+          <span data-i18n="smart.1.c3">اتجاه المستوى</span>
+        </div>
+      </article>
+
+      <article class="smart-card reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.2.tag">تشخيص</span>
+        <div class="sc-icon" aria-hidden="true">🔎</div>
+        <h3 data-i18n="smart.2.t">كاشف نقاط الضعف</h3>
+        <p data-i18n="smart.2.d">يصنّف أخطاءك في ست فئات — تكتيكية، افتتاح، وسط اللعب، نهاية اللعب، تحت الضغط، وقطعة معلّقة — ويعرض لكل فئة عدد الأخطاء ونسبة الخسارة بالبيدق مع نصيحة عربية، مرتّبة من الأكثر إيلاماً.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.2.c1">6 فئات</span>
+          <span data-i18n="smart.2.c2">خسارة بالبيدق</span>
+          <span data-i18n="smart.2.c3">نصائح عربية</span>
+        </div>
+      </article>
+
+      <article class="smart-card reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.3.tag">افتتاحيات</span>
+        <div class="sc-icon" aria-hidden="true">📚</div>
+        <h3 data-i18n="smart.3.t">مكتبة الافتتاحيات</h3>
+        <p data-i18n="smart.3.d">احفظ افتتاح المباراة الحالية بضغطة واحدة مع اسمه من الخطط الـ21 المدمجة ولونك، وتابع مرات لعبه ونتائجه في سطر SAN مختصر.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.3.c1">21 خطة</span>
+          <span data-i18n="smart.3.c2">SAN</span>
+          <span data-i18n="smart.3.c3">سجل النتائج</span>
+        </div>
+      </article>
+
+      <article class="smart-card reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.4.tag">مختبر</span>
+        <div class="sc-icon" aria-hidden="true">🧪</div>
+        <h3 data-i18n="smart.4.t">مختبر الوضعيات</h3>
+        <p data-i18n="smart.4.d">احفظ أي وضعية بـFEN مع تقييمها وأفضل نقلة وملاحظة، ثم أعد فتحها على رقعة مصغّرة أو حلّلها فوراً بعمق يصل إلى 14 خلال 2.5 ثانية دون لمس التحليل الحي.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.4.c1">FEN</span>
+          <span data-i18n="smart.4.c2">عمق 14</span>
+          <span data-i18n="smart.4.c3">رقعة مصغّرة</span>
+        </div>
+      </article>
+
+      <article class="smart-card reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.5.tag">تعلّم</span>
+        <div class="sc-icon" aria-hidden="true">⏪</div>
+        <h3 data-i18n="smart.5.t">إعادة الأخطاء</h3>
+        <p data-i18n="smart.5.d">يعرض أخطاء آخر مباراة واحدة واحدة على رقعة مصغّرة: سهم برتقالي لما لعبته وسهم أخضر للنقلة الأفضل، مع التقييم قبل وبعد ومقدار الخسارة وسبب الخطأ.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.5.c1">سهمان</span>
+          <span data-i18n="smart.5.c2">قبل/بعد</span>
+          <span data-i18n="smart.5.c3">سبب الخطأ</span>
+        </div>
+      </article>
+
+      <article class="smart-card reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.6.tag">ملفات</span>
+        <div class="sc-icon" aria-hidden="true">📤</div>
+        <h3 data-i18n="smart.6.t">تصدير PGN</h3>
+        <p data-i18n="smart.6.d">يولّد PGN كاملاً بوسوم Event/Site/Date/Round/White/Black/Result/ECO/Opening وتفاف 78 عموداً، ويصدّره إلى exports/ أو ينسخه للحافظة.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.6.c1">PGN كامل</span>
+          <span data-i18n="smart.6.c2">مشاركة</span>
+          <span data-i18n="smart.6.c3">نسخ</span>
+        </div>
+      </article>
+
+      <article class="smart-card reveal">
+        <div class="sc-glow" aria-hidden="true"></div>
+        <span class="f-tag" data-i18n="smart.7.tag">صوت</span>
+        <div class="sc-icon" aria-hidden="true">🔊</div>
+        <h3 data-i18n="smart.7.t">المدرب الصوتي</h3>
+        <p data-i18n="smart.7.d">ينطق بالعربية مرحلة اللعب والتقييم وأفضل نقلة وعدد القطع المعلّقة والكش عبر AVSpeechSynthesizer بصوت ar-SA وسرعة 0.47، بحد أدنى 5 ثوانٍ بين الجُمل ودون تكرار.</p>
+        <div class="sc-chips">
+          <span data-i18n="smart.7.c1">ar-SA</span>
+          <span data-i18n="smart.7.c2">نطق تلقائي</span>
+          <span data-i18n="smart.7.c3">يتوقف مع Ghost</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOW -->
+<section class="section how" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="how.eyebrow">كيف يعمل</div>
+      <h2 data-i18n="how.title">أربع طبقات تعمل <span class="grad">داخل العملية نفسها</span></h2>
+      <p class="sub" data-i18n="how.sub">لا سيرفر، لا وكيل خارجي، ولا تعديل على منطق اللعبة — فقط قراءة، تحليل، وعرض.</p>
+    </div>
+
+    <ol class="steps stagger">
+      <li class="step reveal">
+        <span class="step-num">01</span>
+        <h3 data-i18n="how.1.t">الحقن</h3>
+        <p data-i18n="how.1.d">أضف ChessAssist.dylib إلى حزمة Chess.com الموقّعة — أو استخدم الـIPA المحقون أعلاه — وثبّتها عبر ESign أو Sideloadly أو TrollStore. على Android استخدم الـAPK المحقون الجاهز وثبّته مباشرة بعد إزالة نسخة المتجر.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">02</span>
+        <h3 data-i18n="how.2.t">القراءة</h3>
+        <p data-i18n="how.2.d">في iOS تربط المكتبة نفسها بواجهات التطبيق وقت التشغيل عبر Objective-C runtime، وفي Android يراقب الخطاف دورة حياة الأنشطة ويقرأ الرقعة والـFEN مباشرة من الواجهة — مع قراءة النقلات والدور ولونك من الأونلاين والبوت والمسائل.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">03</span>
+        <h3 data-i18n="how.3.t">التحليل</h3>
+        <p data-i18n="how.3.d">نسخة Stockfish 18 كاملة — مع شبكات NNUE — تبني خطوط اللعب داخل العملية نفسها: تقييم فوري، حتى 4 أسهم، وأفضل السطور دون أي طلب شبكة.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">04</span>
+        <h3 data-i18n="how.4.t">التنفيذ</h3>
+        <p data-i18n="how.4.d">أسهم وتقييم وتنبيهات فوق الرقعة، لعب تلقائي بلمسات بشرية، مربع إحداثيات، وسبع أدوات ذكية — كلها فوق واجهة Chess.com دون تعطيل لمس اللعبة.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ SPECS -->
+<section class="section specs" id="specs">
+  <div class="wrap">
+    <div class="specs-grid">
+      <div class="specs-copy reveal">
+        <div class="eyebrow" data-i18n="specs.eyebrow">المواصفات</div>
+        <h2 data-i18n="specs.title">كل شيء محلي. <span class="grad">وكل شيء بالأرقام.</span></h2>
+        <p class="sub" data-i18n="specs.sub">مكتبة واحدة، محرك واحد، صفر طلبات شبكة — هذه هي البصمة التقنية الكاملة.</p>
+        <dl class="spec-list">
+          <div><dt data-i18n="specs.l1">المعمارية</dt><dd dir="ltr">arm64 (iOS) · armeabi-v7a (Android)</dd></div>
+          <div><dt data-i18n="specs.l2">نوع الملف</dt><dd dir="ltr">Mach-O dylib · Android APK + dex + .so</dd></div>
+          <div><dt data-i18n="specs.l3">مسار التثبيت</dt><dd><span class="ltr">@rpath/ChessAssist.dylib · classes10.dex</span></dd></div>
+          <div><dt data-i18n="specs.l4">المحرك</dt><dd dir="ltr">Stockfish 18 · NNUE · GPLv3</dd></div>
+          <div><dt data-i18n="specs.l5">حجم مكتبة iOS</dt><dd><span class="ltr">114,632,656</span> <span data-i18n="specs.v5">بايت</span></dd></div>
+          <div><dt data-i18n="specs.l9">حجم APK</dt><dd><span class="ltr">178,338,719</span> <span data-i18n="specs.v5">بايت</span></dd></div>
+          <div><dt data-i18n="specs.l10">محرك Android</dt><dd><span class="ltr">lib/armeabi-v7a/libcaengine.so</span></dd></div>
+          <div><dt data-i18n="specs.l6">الحزمة المحقونة</dt><dd dir="ltr">Chess.com 4.9.42 (iOS) · 4.9.24 (Android)</dd></div>
+          <div><dt data-i18n="specs.l7">بيانات الأدوات (iOS)</dt><dd><span class="ltr">Documents/ChessAssist/smart.json</span></dd></div>
+          <div><dt data-i18n="specs.l8">السجل التشخيصي</dt><dd><span class="ltr">Documents/ChessAssist.log · logcat ChessAssist</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="console-stack reveal">
+        <div class="console" aria-label="ChessAssist.log sample (iOS)">
+          <div class="console-head">
+            <span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
+            <span class="console-title">ChessAssist.log — iOS · <span data-i18n="specs.console">عيّنة من سجل التشغيل</span></span>
+          </div>
+<pre class="console-body"><span class="cl grn">=== ChessAssist loaded · arm64 · iOS 16.5 ===</span>
+<span class="cl">engine: Stockfish 18 ready (NNUE embedded, 0 network)</span>
+<span class="cl">hooks: hooked layoutSubviews on CHBoardView, CHSoloBoardView</span>
+<span class="cl">ui: overlay attached to scene · ca.overlay.arrows</span>
+<span class="cl gold">analysis: depth 16 · multipv 4 · 38 ms · eval +0.42</span>
+<span class="cl">smart: memory · weakness · openings · lab · pgn · voice</span>
+<span class="cl dim">exports: Documents/ChessAssist/exports/</span>
+<span class="cl dim">log: Documents/ChessAssist.log (512 KB cap)</span></pre>
+        </div>
+        <div class="console" aria-label="ChessAssist logcat sample (Android)">
+          <div class="console-head">
+            <span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span>
+            <span class="console-title">logcat ChessAssist — Android · <span data-i18n="specs.console">عيّنة من سجل التشغيل</span></span>
+          </div>
+<pre class="console-body"><span class="cl grn">I ChessAssist: Boot.attach application</span>
+<span class="cl">I ChessAssist: resume com.chess.features.versusbots.game.BotGameActivityV2</span>
+<span class="cl">I ChessAssist: FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 v2=false flipped=false</span>
+<span class="cl gold">I ChessAssist: auto e2e4 398.25,575.25 -&gt; 398.25,398.25</span>
+<span class="cl">I ChessAssist: FEN rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1 v2=false flipped=false</span>
+<span class="cl dim">I ChessAssist: resume com.chess.home.HomeActivity</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ INSTALL -->
+<section class="section install" id="install">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="install.eyebrow">التثبيت</div>
+      <h2 data-i18n="install.title">أربع طرق للتثبيت — <span class="grad">iOS وAndroid</span></h2>
+      <p class="sub" data-i18n="install.sub">الملفات الجاهزة أعلاه محقونة مسبقاً؛ على iOS تحتاج توقيعك ثم التثبيت، وعلى Android تثبّتها مباشرة.</p>
+    </div>
+
+    <div class="install-grid stagger">
+      <article class="install-card reveal">
+        <div class="in-num">01</div>
+        <h3>ESign / Feather / Cyan</h3>
+        <p data-i18n="install.1">استورد الـIPA المحقون، اختر شهادة التوقيع الخاصة بك، ثم اضغط تثبيت. المكتبة موجودة داخل الحزمة ولا تحتاج أي خطوة حقن يدوية.</p>
+      </article>
+      <article class="install-card reveal">
+        <div class="in-num">02</div>
+        <h3>Sideloadly</h3>
+        <p data-i18n="install.2">أضف الـIPA المحقون، اختر التوقيع بـApple ID الخاص بك، ثم Start. استخدم الملف الجاهز بدل حقن dylib منفصل.</p>
+      </article>
+      <article class="install-card reveal">
+        <div class="in-num">03</div>
+        <h3>TrollStore</h3>
+        <p data-i18n="install.3">ثبّت الـIPA المحقون عبر TrollStore على الإصدارات المدعومة (iOS 14–17 حسب الجهاز) دون إعادة توقيع دورية.</p>
+      </article>
+      <article class="install-card reveal">
+        <div class="in-num">04</div>
+        <h3>Android APK</h3>
+        <p data-i18n="install.4">أزل تطبيق Chess.com الأصلي أولاً (توقيع الحزمة مختلف)، ثم ثبّت الـAPK المحقون من مدير الملفات مع السماح بالمصادر غير المعروفة — أو عبر الحاسوب: <span class="ltr">adb install ChessCom_4.9.24_ChessAssist-injected.apk</span>.</p>
+      </article>
+    </div>
+
+    <div class="note reveal">
+      <span class="note-icon" aria-hidden="true">⚠</span>
+      <p data-i18n="install.note"><b>ملاحظة:</b> الحقن تم داخل الحزم — لا تضف <span class="ltr">ChessAssist.dylib</span> يدوياً في أداة التوقيع. نسخة Android موقّعة بمفتاح خاص وليست من متجر Play: أزل نسخة المتجر قبل التثبيت.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="faq.eyebrow">أسئلة شائعة</div>
+      <h2 data-i18n="faq.title">ما يسأل عنه الناس</h2>
+      <p class="sub" data-i18n="faq.sub">إجابات مباشرة قبل أن تبدأ.</p>
+    </div>
+
+    <div class="faq-list reveal">
+      <details class="qa">
+        <summary data-i18n="faq.q1">هل أحتاج جيلبريك؟</summary>
+        <p data-i18n="faq.a1">لا. المكتبة تُحمَّل مع تطبيق موقّع عبر ESign أو Sideloadly أو Feather أو TrollStore، وتعمل داخل مساحة التطبيق فقط دون صلاحيات kernel.</p>
+      </details>
+      <details class="qa">
+        <summary data-i18n="faq.q2">هل يعمل بدون إنترنت؟</summary>
+        <p data-i18n="faq.a2">نعم. Stockfish 18 يعمل داخل العملية بلا أي طلب شبكة. في iOS تبقى بيانات الأدوات في Documents/ChessAssist/؛ وفي Android تُعرض الأسهم والتقييم واللعب التلقائي محلياً دون إرسال بيانات.</p>
+      </details>
+      <details class="qa">
+        <summary data-i18n="faq.q3">هل المحرك في هذه الصفحة هو Stockfish 18 نفسه؟</summary>
+        <p data-i18n="faq.a3">لا. المحاكي في المتصفح محرك تعليمي مكتوب بـJavaScript بعمق 2–3 ليبقى الموقع ملفات ثابتة تعمل دون شبكة؛ نسخة الجهاز تشغّل Stockfish 18 الحقيقي.</p>
+      </details>
+      <details class="qa">
+        <summary data-i18n="faq.q4">ما الفرق بين نسخة iOS ونسخة Android؟</summary>
+        <p data-i18n="faq.a4">نسخة iOS: Chess.com 4.9.42 محقون بـdylib (arm64، iOS 13.0+) وتشمل المزايا الكاملة والأدوات الذكية السبع. نسخة Android: Chess.com 4.9.24 محقون بـdex ومكتبة أصلية (armeabi-v7a، Android 8.0+) وتضم المحرك والأسهم وشريط التقييم واللعب التلقائي ولوحة التحكم. كل نسخة تُثبَّت على منصتها فقط.</p>
+      </details>
+      <details class="qa">
+        <summary data-i18n="faq.q5">أين تُحفظ بياناتي؟</summary>
+        <p data-i18n="faq.a5">في iOS داخل Documents/ChessAssist/smart.json وexports/ مع سجل في Documents/ChessAssist.log. في Android لا تُكتب بيانات أدوات؛ يظهر سجل التشخيص في logcat تحت الوسم ChessAssist.</p>
+      </details>
+      <details class="qa">
+        <summary data-i18n="faq.q6">كيف أثبّت نسخة Android؟</summary>
+        <p data-i18n="faq.a6">نزّل ملف APK، أزل نسخة Chess.com من متجر Play (توقيع الحزمة مختلف، لذا لن يسمح النظام بالتحديث فوقها)، ثم افتح الملف واسمح بالتثبيت من مصدر غير معروف. يتطلب Android 8.0 أو أحدث ودعم معمارية armeabi-v7a (ARM 32-بت).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="contact.eyebrow">التواصل والدعم</div>
+      <h2 data-i18n="contact.title">تواصل مباشرة <span class="grad">مع المطوّر</span></h2>
+      <p class="sub" data-i18n="contact.sub">لأي سؤال أو مشكلة تثبيت أو استفسار عن نسخة iOS أو Android — القناة المفضّلة هي Telegram.</p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="contact-info">
+        <span class="dev-badge" data-i18n="contact.badge">المطوّر</span>
+        <h3 class="dev-name" dir="ltr">hezam MED islem</h3>
+        <p class="dev-role" data-i18n="contact.role">تطوير وتوقيع وصيانة نسخ ChessAssist لنظامي iOS وAndroid.</p>
+        <a class="btn btn-primary contact-tg" href="https://t.me/islem414" target="_blank" rel="noopener">
+          <span class="tg-ico" aria-hidden="true">✈</span>
+          <span data-i18n="contact.tgCta">افتح المحادثة على Telegram</span>
+        </a>
+        <div class="contact-handle" data-i18n="contact.handle">الحساب: <a href="https://t.me/islem414" target="_blank" rel="noopener" dir="ltr">@islem414</a></div>
+        <p class="contact-note" data-i18n="contact.note">الدعم عبر Telegram فقط: أرسل رسالة قصيرة بطراز جهازك ونظامه وإصداره ووصف المشكلة — الرد خلال 24 ساعة عادةً.</p>
+      </div>
+      <div class="contact-qr">
+        <a href="https://t.me/islem414" target="_blank" rel="noopener" aria-label="Telegram @islem414">
+          <img src="assets/telegram-qr.png" alt="Telegram QR — @islem414" width="210" height="221">
+        </a>
+        <span class="qr-caption" data-i18n="contact.qrCaption">امسح رمز QR للتواصل عبر Telegram</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="ChessAssist">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span class="brand-name"><span>Chess</span><em>Assist</em></span>
+        </a>
+        <p data-i18n="footer.desc">مساعد شطرنج محلي بالكامل لتطبيق Chess.com على iOS وAndroid — Stockfish 18، أسهم وتقييم، ولعب تلقائي بلمسات بشرية. تطوير: hezam MED islem.</p>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer.hSections">الأقسام</h4>
+        <a href="#download" data-i18n="footer.aDownload">التحميل</a>
+        <a href="#simulator" data-i18n="footer.aSim">المحاكي</a>
+        <a href="#story" data-i18n="footer.aStory">العرض الحي</a>
+        <a href="#features" data-i18n="footer.aFeatures">المزايا</a>
+        <a href="#smart" data-i18n="footer.aSmart">الأدوات الذكية</a>
+        <a href="#faq" data-i18n="footer.aFaq">الأسئلة الشائعة</a>
+        <a href="#contact" data-i18n="footer.aContact">التواصل</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer.hFiles">الملفات</h4>
+        <a href="https://github.com/hzemislam4-svg/chess-assist/releases/download/v1.0/Chess.com_4.9.42_ChessAssist-injected.ipa" download><span dir="ltr">Chess.com_4.9.42_ChessAssist-injected.ipa</span></a>
+        <a href="https://github.com/hzemislam4-svg/chess-assist/releases/download/v1.0/ChessCom_4.9.24_ChessAssist-injected.apk" download><span dir="ltr">ChessCom_4.9.24_ChessAssist-injected.apk</span></a>
+        <a href="https://github.com/hzemislam4-svg/chess-assist/releases/download/v1.0/ChessAssist.zip" download><span dir="ltr">ChessAssist.zip</span></a>
+        <a href="downloads/SHA256SUMS.txt" download><span dir="ltr">SHA256SUMS.txt</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2026 ChessAssist — مشروع شخصي غير رسمي وغير مرتبط بـChess.com.</span>
+      <span data-i18n="footer.dev">تطوير: hezam MED islem · <a href="https://t.me/islem414" target="_blank" rel="noopener" dir="ltr">t.me/islem414</a></span>
+      <span dir="ltr">Stockfish 18 · GPLv3</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="chess.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

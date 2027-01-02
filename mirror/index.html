@@ -1624,6 +1624,30 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
   .contact-qr img { width: 176px; }
 }
 
+/* ============================================================ v1.1 update badges */
+.dl-tags { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dl-new {
+  font-size: .68rem;
+  font-weight: 800;
+  color: #1b1403;
+  background: var(--gold);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dl-chip-v { color: #1b1403; background: var(--gold); border-color: transparent; font-weight: 800; }
+.dl-update {
+  text-align: center;
+  margin: 12px auto 0;
+  max-width: 780px;
+  font-size: .88rem;
+  color: #ffe2a3;
+  background: rgba(246, 196, 83, .08);
+  border: 1px solid rgba(246, 196, 83, .28);
+  border-radius: 12px;
+  padding: 9px 14px;
+}
+
 </style>
 </head>
 <body>
@@ -1706,6 +1730,7 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
       <div class="eyebrow" data-i18n="dl.eyebrow">التحميل</div>
       <h2 data-i18n="dl.title">أحدث الملفات <span class="grad">جاهزة للتنزيل</span></h2>
       <p class="sub" data-i18n="dl.sub">كل الملفات مبنية من الإصدار الأخير (1 يناير 2027) ومقابلة للتحقق عبر بصمات SHA-256 المرفقة.</p>
+    <p class="dl-update reveal" data-i18n="dl.update">تحديث جديد — ChessAssist v1.1 (1 يناير 2027): Android 4.10.42 وiOS 4.9.42 — أضاف تفعيلاً بمفتاح لكل جهاز.</p>
     </div>
 
     <div class="dl-platforms reveal">
@@ -1730,12 +1755,13 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
     <div class="dl-grid stagger">
       <article class="dl-card primary reveal">
         <div class="dl-head">
-          <span class="dl-kind" data-i18n="dl.kindIpa">IPA محقون</span>
+          <span class="dl-tags"><span class="dl-kind" data-i18n="dl.kindIpa">IPA محقون</span><span class="dl-new" data-i18n="dl.new">تحديث جديد</span></span>
           <span class="dl-ico" aria-hidden="true">⬇</span>
         </div>
         <div class="dl-name" dir="ltr">Chess.com_4.9.42_ChessAssist-injected.ipa</div>
         <p class="dl-desc" data-i18n="dl.ipaDesc">نسخة Chess.com 4.9.42 محقونة بمكتبة ChessAssist — جاهزة للتوقيع بشهادتك عبر ESign أو Sideloadly أو Feather.</p>
         <div class="dl-meta">
+          <span class="dl-chip dl-chip-v" data-i18n="dl.verChip">الإصدار v1.1</span>
           <span class="dl-chip" data-i18n="dl.sizeIpa">≈ 320 ميجابايت · 335,105,447 بايت</span>
           <span class="dl-chip" dir="ltr">iOS 13+ · arm64</span>
         </div>
@@ -1745,12 +1771,13 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
 
       <article class="dl-card primary reveal">
         <div class="dl-head">
-          <span class="dl-kind" data-i18n="dl.kindApk">APK محقون</span>
+          <span class="dl-tags"><span class="dl-kind" data-i18n="dl.kindApk">APK محقون</span><span class="dl-new" data-i18n="dl.new">تحديث جديد</span></span>
           <span class="dl-ico" aria-hidden="true">⬇</span>
         </div>
         <div class="dl-name" dir="ltr">ChessCom_4.10.42_ChessAssist-injected.apk</div>
         <p class="dl-desc" data-i18n="dl.apkDesc">نسخة Chess.com 4.10.42 محقونة بالكامل: Stockfish 18 داخل العملية (<span class="ltr">libcaengine.so</span>) لثلاث معماريات، أسهم لأفضل النقلات، شريط تقييم، لعب تلقائي، لوحة تحكم عربية وتفعيل بمفتاح مرتبط بالجهاز. أزل نسخة المتجر قبل التثبيت لأن التوقيع مختلف.</p>
         <div class="dl-meta">
+          <span class="dl-chip dl-chip-v" data-i18n="dl.verChip">الإصدار v1.1</span>
           <span class="dl-chip" data-i18n="dl.sizeApk">≈ 490 ميجابايت · 513,917,172 بايت</span>
           <span class="dl-chip" dir="ltr">Android 8+ · arm64-v8a / armeabi-v7a / x86_64</span>
           <span class="dl-chip" dir="ltr">Chess.com 4.10.42</span>
@@ -1761,12 +1788,13 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
 
       <article class="dl-card reveal">
         <div class="dl-head">
-          <span class="dl-kind" data-i18n="dl.kindZip">حزمة المكتبة</span>
+          <span class="dl-tags"><span class="dl-kind" data-i18n="dl.kindZip">حزمة المكتبة</span><span class="dl-new" data-i18n="dl.new">تحديث جديد</span></span>
           <span class="dl-ico" aria-hidden="true">⬇</span>
         </div>
         <div class="dl-name" dir="ltr">ChessAssist.zip</div>
         <p class="dl-desc" data-i18n="dl.zipDesc">أرشيف المكتبة الكامل: dylib الموقّع ذاتياً، README، ملفات التوثيق والرخص.</p>
         <div class="dl-meta">
+          <span class="dl-chip dl-chip-v" data-i18n="dl.verChip">الإصدار v1.1</span>
           <span class="dl-chip" data-i18n="dl.sizeZip">≈ 74 ميجابايت · 77,402,404 بايت</span>
         </div>
         <code class="dl-hash" dir="ltr">9F8BBD23D0D49BD7C2608342599A5B26CC7B317EE8CC70D639121BC55C776565</code>
@@ -2315,6 +2343,7 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
       <a class="btn btn-soft" href="https://t.me/islem414?text=%D8%B7%D9%84%D8%A8%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20ChessAssist%20%28iOS%204.9.42%29%0A%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%3A%20" target="_blank" rel="noopener" data-i18n="lic.ctaiOS">طلب مفتاح — iOS 4.9.42</a>
     </div>
     <p class="dl-note reveal" data-i18n="lic.note">الدفع والتفعيل يدوياً عبر تلغرام فقط: <a href="https://t.me/islem414" target="_blank" rel="noopener" dir="ltr">@islem414</a> — أو استخدم زر «طلب مفتاح التفعيل عبر تلغرام» داخل التطبيق.</p>
+    <p class="dl-note reveal"><a href="https://hzemislam4-svg.github.io/chess-assist/keygen/" data-i18n="lic.genLink">مولّد مفاتيح التفعيل (أداة المشرف)</a></p>
   </div>
 </section>
 
@@ -2852,13 +2881,17 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
       /* download */
       'dl.eyebrow': 'التحميل',
       'dl.title': 'أحدث الملفات <span class="grad">جاهزة للتنزيل</span>',
-      'dl.sub': 'كل الملفات مبنية من الإصدار الأخير (1 يناير 2027): Android 4.10.42 وiOS 4.9.42 — قابلة للتحقق عبر بصمات SHA-256 المرفقة.',
+      'dl.sub': 'كل الملفات مبنية من الإصدار الأخير ChessAssist v1.1 (1 يناير 2027): Android 4.10.42 وiOS 4.9.42 — قابلة للتحقق عبر بصمات SHA-256 المرفقة.',
       'dl.iosTitle': 'iOS — متاح الآن',
       'dl.iosSub': 'Chess.com 4.9.42 (24076) · arm64 · iOS 13.0+&lrm;',
       'dl.avail': 'متاح',
       'dl.androidTitle': 'Android — متاح الآن',
       'dl.androidSub': 'Chess.com 4.10.42 · arm64-v8a / armeabi-v7a / x86_64 · Android 8.0+&lrm;',
       'dl.kindApk': 'APK محقون',
+      'dl.new': 'تحديث جديد',
+      'dl.verChip': 'الإصدار v1.1',
+      'dl.update': 'تحديث جديد — ChessAssist v1.1 (1 يناير 2027): Android 4.10.42 وiOS 4.9.42 — أضاف تفعيلاً بمفتاح لكل جهاز.',
+      'lic.genLink': 'مولّد مفاتيح التفعيل (أداة المشرف)',
       'dl.kindIpa': 'IPA محقون',
       'dl.ipaDesc': 'نسخة Chess.com 4.9.42 محقونة بمكتبة ChessAssist — جاهزة للتوقيع بشهادتك عبر ESign أو Sideloadly أو Feather.',
       'dl.sizeIpa': '≈ 320 ميجابايت · 335,105,447 بايت',
@@ -3194,13 +3227,17 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
       /* download */
       'dl.eyebrow': 'Download',
       'dl.title': 'The latest files <span class="grad">ready to download</span>',
-      'dl.sub': 'Every file is built from the latest release (January 1, 2027): Android 4.10.42 and iOS 4.9.42 — verifiable with the included SHA-256 hashes.',
+      'dl.sub': 'Every file is built from the latest release, ChessAssist v1.1 (January 1, 2027): Android 4.10.42 and iOS 4.9.42 — verifiable with the included SHA-256 hashes.',
       'dl.iosTitle': 'iOS — Available now',
       'dl.iosSub': 'Chess.com 4.9.42 (24076) · arm64 · iOS 13.0+',
       'dl.avail': 'Available',
       'dl.androidTitle': 'Android — Available now',
       'dl.androidSub': 'Chess.com 4.10.42 · arm64-v8a / armeabi-v7a / x86_64 · Android 8.0+',
       'dl.kindApk': 'Injected APK',
+      'dl.new': 'New update',
+      'dl.verChip': 'Version v1.1',
+      'dl.update': 'New update — ChessAssist v1.1 (January 1, 2027): Android 4.10.42 and iOS 4.9.42 — adds per-device activation.',
+      'lic.genLink': 'Activation key generator (operator tool)',
       'dl.kindIpa': 'Injected IPA',
       'dl.ipaDesc': 'Chess.com 4.9.42 with the ChessAssist library already injected — ready to sign with your certificate via ESign, Sideloadly, or Feather.',
       'dl.sizeIpa': '≈ 320 MB · 335,105,447 bytes',

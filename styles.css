@@ -1614,3 +1614,27 @@ html[dir="ltr"] .story-best-wrap small { white-space: nowrap; }
   .contact-info { align-items: center; }
   .contact-qr img { width: 176px; }
 }
+
+/* ============================================================ v1.1 update badges */
+.dl-tags { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dl-new {
+  font-size: .68rem;
+  font-weight: 800;
+  color: #1b1403;
+  background: var(--gold);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dl-chip-v { color: #1b1403; background: var(--gold); border-color: transparent; font-weight: 800; }
+.dl-update {
+  text-align: center;
+  margin: 12px auto 0;
+  max-width: 780px;
+  font-size: .88rem;
+  color: #ffe2a3;
+  background: rgba(246, 196, 83, .08);
+  border: 1px solid rgba(246, 196, 83, .28);
+  border-radius: 12px;
+  padding: 9px 14px;
+}

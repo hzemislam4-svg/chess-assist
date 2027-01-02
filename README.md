@@ -3,7 +3,7 @@
 Static site for **ChessAssist**, a Stockfish 18 assistant injected into the real Chess.com app on iOS and Android.
 
 - Live site (GitHub Pages): https://hzemislam4-svg.github.io/chess-assist/
-- Downloads (GitHub Releases): https://github.com/hzemislam4-svg/chess-assist/releases/tag/v1.0
+- Downloads (GitHub Releases): https://github.com/hzemislam4-svg/chess-assist/releases/tag/v1.1
 - Telegram: https://t.me/islem414 — **hezam MED islem**
 
 ## Files
@@ -15,9 +15,10 @@ Static site for **ChessAssist**, a Stockfish 18 assistant injected into the real
 | `i18n.js` | AR + EN dictionary and runtime |
 | `app.js`, `chess.js` | Browser board simulator, live story game, UI logic |
 | `downloads/SHA256SUMS.txt` | SHA-256 of every release file |
+| `mirror/index.html` | Single-file build with CSS/JS inlined |
 | `assets/telegram-qr.png` | Telegram contact QR (`@ISLEM414`) |
 
-Large binaries (IPA / APK / ZIP) are attached to GitHub Releases — see `v1.0`.
+Large binaries (IPA / APK / ZIP) are attached to GitHub Releases — see `v1.1`.
 
 ## Contact
 

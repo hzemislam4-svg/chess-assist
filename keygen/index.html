@@ -258,6 +258,12 @@
       $('outExp').textContent = date;
       $('outDays').textContent = String(days);
       $('replyOut').value = KG.replyText(dev, key, date);
+      try {
+        var issued = JSON.parse(localStorage.getItem('ca_issued') || '[]') || [];
+        issued.push({ dev: dev, exp4: KG.exp4ForDays(days), date: date, key: key, ts: Date.now() });
+        if (issued.length > 300) issued = issued.slice(issued.length - 300);
+        localStorage.setItem('ca_issued', JSON.stringify(issued));
+      } catch (e) {}
       $('resCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (e) {
       el.textContent = 'خطأ: ' + e.message;
